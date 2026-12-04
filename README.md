@@ -1,12 +1,14 @@
 # LapCompare — Laptop Discovery & Comparison Platform
 
-**ShadowCode 2026 Web Application Design Contest** · Sri Eshwar College of Engineering
+**Team CODE SYNDICATE** · **ShadowCode 2026 Web Application Design Contest** · Sri Eshwar College of Engineering
 
 LapCompare is a 100% offline-capable web application built strictly with **HTML5**, **CSS3**, and **Vanilla JavaScript** (no frameworks, backend services, databases, external APIs, or build tools). It features a Professional Neo-Brutalist design system (`#E8EEF2` cool blue-grey canvas, `#D5E2E8` subtle surface bands, `#174A52` deep teal accents, `#F5C842` primary CTAs, `#171A20` primary ink, `#2563EB` light-surface focus accent), a subtle CSS blueprint grid, restrained cursor-reactive interactions, and transparent side-by-side hardware comparisons.
 
 ---
 
 ## Team Members
+
+**Team Name:** Code Syndicate
 
 | Name | Register Number |
 | --- | --- |
