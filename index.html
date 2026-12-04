@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LapCompare — Laptop Discovery &amp; Specification Comparison</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/compare.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+          </svg>
+        </span>
+        <span>LapCompare</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link is-active" aria-current="page">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="compare.html" class="nav-link">Compare</a></li>
+        </ul>
+      </nav>
+
+      <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="nav-link is-active" aria-current="page">Home</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="compare.html" class="nav-link">Compare</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-frame">
+          <div>
+            <span class="hero-kicker">ShadowCode 2026 // Hardware Comparison</span>
+            <h1 class="hero-title">Compare Smarter. Buy With Confidence.</h1>
+            <p class="hero-copy">
+              Explore verified laptop specifications and compare real hardware attributes side by side—without weighted marketing scores, inflated claims, or hidden assumptions.
+            </p>
+            <div class="hero-actions">
+              <a href="compare.html" class="btn btn-primary">Start Comparing</a>
+              <a href="#discovery" class="btn btn-secondary">Browse Laptops</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="assets/images/hero/hero-workspace.jpg" alt="Laptop open on a minimalist sunlit workspace desk beside a green plant">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="discovery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Laptop Discovery</h2>
+            <p class="section-subtitle">Search across models, brands, CPUs, and GPUs, or combine filters to narrow the catalogue.</p>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="filters-grid">
+            <div class="field-group">
+              <label for="search-input" class="field-label">Search</label>
+              <input id="search-input" class="brutal-input" type="search" placeholder="Model, brand, CPU, or GPU...">
+            </div>
+
+            <div class="field-group">
+              <label for="filter-brand" class="field-label">Brand</label>
+              <div class="select-wrapper">
+                <select id="filter-brand" class="brutal-select">
+                  <option value="all">All Brands</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="filter-price" class="field-label">Max Price</label>
+              <div class="select-wrapper">
+                <select id="filter-price" class="brutal-select">
+                  <option value="">Any Price</option>
+                  <option value="60000">Under ₹60,000</option>
+                  <option value="90000">Under ₹90,000</option>
+                  <option value="120000">Under ₹1,20,000</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="filter-spec" class="field-label">Hardware Spec</label>
+              <div class="select-wrapper">
+                <select id="filter-spec" class="brutal-select">
+                  <option value="all">All Specs</option>
+                  <option value="ram-16">16 GB+ RAM</option>
+                  <option value="ram-24">24 GB+ RAM</option>
+                  <option value="gpu-dedicated">Dedicated GPU</option>
+                  <option value="gpu-integrated">Integrated / Shared GPU</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="sort-by" class="field-label">Sort By</label>
+              <div class="select-wrapper">
+                <select id="sort-by" class="brutal-select">
+                  <option value="default">Default Order</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="ram-desc">RAM: High to Low</option>
+                  <option value="weight-asc">Weight: Lightest First</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <button id="clear-filters-btn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <p id="discovery-count" aria-live="polite">Loading laptops...</p>
+        </div>
+
+        <div id="discovery-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Laptops</h2>
+            <p class="section-subtitle">Notable hardware builds across creator, gaming, and enterprise categories.</p>
+          </div>
+        </div>
+        <div id="featured-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Explore Categories</h2>
+            <p class="section-subtitle">Jump directly to laptops grouped by primary workload.</p>
+          </div>
+          <a href="categories.html" class="btn btn-secondary btn-sm">All Categories</a>
+        </div>
+        <div id="home-categories-grid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Popular Comparisons</h2>
+            <p class="section-subtitle">Open curated pairings directly in the comparison table.</p>
+          </div>
+        </div>
+        <div id="popular-comparisons-grid" class="popular-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home + Explore</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="compare.html">Compare Laptops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Project</h2>
+        <div class="footer-meta">
+          <p><strong>LapCompare</strong> — ShadowCode 2026 Web Application Design Contest, Sri Eshwar College of Engineering.</p>
+          <p>Built with semantic HTML5, CSS3, and Vanilla JavaScript for 100% offline <code>file://</code> demonstration.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-heading">Credits &amp; Licenses</h2>
+        <div class="footer-meta">
+          <p>UI CSS patterns adapted under MIT from Uiverse (<code>0xnihilism</code>, <code>vaibhavchandranv</code>, <code>andrew-demchenk0</code>) and NeoBrutalismCSS.</p>
+          <p>Icons by Lucide (ISC/MIT). Fonts: Space Grotesk, Inter, JetBrains Mono (SIL OFL 1.1). Verified CC0/CC-BY hardware photos via Wikimedia Commons; full ledger in <code>README.md</code>.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Laptops — LapCompare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/compare.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="compare">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+          </svg>
+        </span>
+        <span>LapCompare</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="compare.html" class="nav-link is-active" aria-current="page">Compare</a></li>
+        </ul>
+      </nav>
+
+      <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="compare.html" class="nav-link is-active" aria-current="page">Compare</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container section">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Compare Laptops Side by Side</h1>
+        <p class="section-subtitle">Select two different models below. Objectively comparable specs are tallied transparently; processor, GPU, and display remain informational.</p>
+      </div>
+    </div>
+
+    <section aria-label="Laptop selection controls">
+      <div class="compare-selector-grid">
+        <div class="window-card">
+          <div class="window-head">
+            <span>Laptop A</span>
+            <span>Slot 01</span>
+          </div>
+          <div class="window-body">
+            <div class="field-group">
+              <label for="laptop-a" class="field-label">Select Laptop A</label>
+              <div class="select-wrapper">
+                <select id="laptop-a" class="brutal-select"></select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+            <div id="preview-a" class="preview-box"></div>
+          </div>
+        </div>
+
+        <div class="vs-column">
+          <span class="vs-badge" aria-hidden="true">VS</span>
+          <button id="swap-btn" class="btn btn-secondary btn-sm" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            <span>Swap</span>
+          </button>
+          <button id="reset-compare-btn" class="btn btn-danger btn-sm" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div class="window-card">
+          <div class="window-head">
+            <span>Laptop B</span>
+            <span>Slot 02</span>
+          </div>
+          <div class="window-body">
+            <div class="field-group">
+              <label for="laptop-b" class="field-label">Select Laptop B</label>
+              <div class="select-wrapper">
+                <select id="laptop-b" class="brutal-select"></select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+            <div id="preview-b" class="preview-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="compare-status" aria-live="polite"></div>
+    <div id="compare-summary" aria-live="polite" hidden></div>
+    <section id="compare-table-container" aria-label="Specification comparison table"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home + Explore</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="compare.html">Compare Laptops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Project</h2>
+        <div class="footer-meta">
+          <p><strong>LapCompare</strong> — ShadowCode 2026 Web Application Design Contest, Sri Eshwar College of Engineering.</p>
+          <p>Built with semantic HTML5, CSS3, and Vanilla JavaScript for 100% offline <code>file://</code> demonstration.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-heading">Credits &amp; Licenses</h2>
+        <div class="footer-meta">
+          <p>UI CSS patterns adapted under MIT from Uiverse (<code>0xnihilism</code>, <code>vaibhavchandranv</code>, <code>andrew-demchenk0</code>) and NeoBrutalismCSS.</p>
+          <p>Icons by Lucide (ISC/MIT). Fonts: Space Grotesk, Inter, JetBrains Mono (SIL OFL 1.1). Verified CC0/CC-BY hardware photos via Wikimedia Commons; full ledger in <code>README.md</code>.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop Details — LapCompare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/compare.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="details">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+          </svg>
+        </span>
+        <span>LapCompare</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="categories.html" class="nav-link">Categories</a></li>
+          <li><a href="compare.html" class="nav-link">Compare</a></li>
+        </ul>
+      </nav>
+
+      <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="compare.html" class="nav-link">Compare</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container section">
+    <div id="details-root"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home + Explore</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="compare.html">Compare Laptops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Project</h2>
+        <div class="footer-meta">
+          <p><strong>LapCompare</strong> — ShadowCode 2026 Web Application Design Contest, Sri Eshwar College of Engineering.</p>
+          <p>Built with semantic HTML5, CSS3, and Vanilla JavaScript for 100% offline <code>file://</code> demonstration.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-heading">Credits &amp; Licenses</h2>
+        <div class="footer-meta">
+          <p>UI CSS patterns adapted under MIT from Uiverse (<code>0xnihilism</code>, <code>vaibhavchandranv</code>, <code>andrew-demchenk0</code>) and NeoBrutalismCSS.</p>
+          <p>Icons by Lucide (ISC/MIT). Fonts: Space Grotesk, Inter, JetBrains Mono (SIL OFL 1.1). Verified CC0/CC-BY hardware photos via Wikimedia Commons; full ledger in <code>README.md</code>.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
