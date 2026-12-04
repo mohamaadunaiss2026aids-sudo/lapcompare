@@ -18,7 +18,7 @@
     <div class="container nav-bar">
       <a href="index.html" class="brand-link">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
           </svg>
         </span>
@@ -45,78 +45,85 @@
     </nav>
   </header>
 
-  <main id="main-content" class="container section">
-    <div class="section-header">
-      <div>
-        <h1 class="section-title">Browse Laptop Categories</h1>
-        <p class="section-subtitle">Select a workload category below to filter the shared laptop dataset.</p>
-      </div>
-      <button id="show-all-categories-btn" class="btn btn-primary btn-sm" type="button">Show All Categories</button>
-    </div>
-
-    <div id="categories-selector-grid" class="categories-grid" style="margin-bottom: 32px;"></div>
-
-    <section aria-labelledby="active-category-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="active-category-heading" class="section-title">All Laptop Categories</h2>
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header section-accent">
+          <div>
+            <h1 class="section-title">Browse Laptop Categories</h1>
+            <p class="section-subtitle">Select a workload category below to filter the shared laptop dataset.</p>
+          </div>
+          <button id="show-all-categories-btn" class="btn btn-primary btn-sm" type="button">Show All Categories</button>
         </div>
+
+        <div id="categories-selector-grid" class="categories-grid"></div>
       </div>
+    </section>
 
-      <div class="controls-panel">
-        <div class="filters-grid">
-          <div class="field-group">
-            <label for="cat-filter-brand" class="field-label">Brand</label>
-            <div class="select-wrapper">
-              <select id="cat-filter-brand" class="brutal-select">
-                <option value="all">All Brands</option>
-              </select>
-              <span class="select-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </div>
+    <section class="section band-subtle" aria-labelledby="active-category-heading">
+      <div class="container">
+        <div class="section-header section-band-head">
+          <div>
+            <h2 id="active-category-heading" class="section-title">All Laptop Categories</h2>
+            <p id="active-category-subtitle" class="section-subtitle">Showing all 6 workload categories from the shared dataset.</p>
           </div>
-
-          <div class="field-group">
-            <label for="cat-filter-price" class="field-label">Max Price</label>
-            <div class="select-wrapper">
-              <select id="cat-filter-price" class="brutal-select">
-                <option value="">Any Price</option>
-                <option value="60000">Under ₹60,000</option>
-                <option value="90000">Under ₹90,000</option>
-                <option value="120000">Under ₹1,20,000</option>
-              </select>
-              <span class="select-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="cat-sort-by" class="field-label">Sort By</label>
-            <div class="select-wrapper">
-              <select id="cat-sort-by" class="brutal-select">
-                <option value="default">Default Order</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="ram-desc">RAM: High to Low</option>
-                <option value="weight-asc">Weight: Lightest First</option>
-              </select>
-              <span class="select-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </div>
-          </div>
-
-          <button id="cat-clear-btn" class="btn btn-secondary btn-sm" type="button">Reset Filters</button>
         </div>
-      </div>
 
-      <div class="results-meta">
-        <p id="category-results-count" aria-live="polite">Loading matching laptops...</p>
-      </div>
+        <div class="controls-panel">
+          <div class="filters-grid filters-grid-3">
+            <div class="field-group">
+              <label for="cat-filter-brand" class="field-label">Brand</label>
+              <div class="select-wrapper">
+                <select id="cat-filter-brand" class="brutal-select">
+                  <option value="all">All Brands</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
 
-      <div id="category-laptops-grid" class="cards-grid"></div>
+            <div class="field-group">
+              <label for="cat-filter-price" class="field-label">Max Price</label>
+              <div class="select-wrapper">
+                <select id="cat-filter-price" class="brutal-select">
+                  <option value="">Any Price</option>
+                  <option value="60000">Under ₹60,000</option>
+                  <option value="90000">Under ₹90,000</option>
+                  <option value="120000">Under ₹1,20,000</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="cat-sort-by" class="field-label">Sort By</label>
+              <div class="select-wrapper">
+                <select id="cat-sort-by" class="brutal-select">
+                  <option value="default">Default Order</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="ram-desc">RAM: High to Low</option>
+                  <option value="weight-asc">Weight: Lightest First</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <button id="cat-clear-btn" class="btn btn-secondary btn-sm" type="button">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <p id="category-results-count" aria-live="polite">Loading matching laptops...</p>
+        </div>
+
+        <div id="category-laptops-grid" class="cards-grid"></div>
+      </div>
     </section>
   </main>
 
@@ -141,7 +148,7 @@
         <h2 class="footer-heading">Credits &amp; Licenses</h2>
         <div class="footer-meta">
           <p>UI CSS patterns adapted under MIT from Uiverse (<code>0xnihilism</code>, <code>vaibhavchandranv</code>, <code>andrew-demchenk0</code>) and NeoBrutalismCSS.</p>
-          <p>Icons by Lucide (ISC/MIT). Fonts: Space Grotesk, Inter, JetBrains Mono (SIL OFL 1.1). Verified CC0/CC-BY hardware photos via Wikimedia Commons; full ledger in <code>README.md</code>.</p>
+          <p>Icons by Lucide (ISC/MIT). Fonts: Space Grotesk, Inter, JetBrains Mono (SIL OFL 1.1). Verified CC0/CC-BY/CC-BY-SA hardware photos via Wikimedia Commons; full ledger in <code>README.md</code>.</p>
         </div>
       </div>
     </div>

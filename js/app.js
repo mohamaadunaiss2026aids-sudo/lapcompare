@@ -33,10 +33,21 @@ function initMobileNavigation() {
   const drawer = document.getElementById("mobile-nav");
   if (!toggleBtn || !drawer) return;
 
+  function setDrawerState(open) {
+    drawer.classList.toggle("is-open", open);
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    toggleBtn.textContent = open ? "Close" : "Menu";
+  }
+
   toggleBtn.addEventListener("click", function () {
-    const isOpen = drawer.classList.toggle("is-open");
-    toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    toggleBtn.textContent = isOpen ? "Close" : "Menu";
+    setDrawerState(!drawer.classList.contains("is-open"));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      setDrawerState(false);
+      toggleBtn.focus();
+    }
   });
 }
 
@@ -67,12 +78,16 @@ function initHomePage() {
   populateBrandOptions(brandSelect);
 
   function resetAllFilters() {
+    const focusInsideGrid = discoveryGrid.contains(document.activeElement);
     searchInput.value = "";
     brandSelect.value = "all";
     priceSelect.value = "";
     specSelect.value = "all";
     sortSelect.value = "default";
     applyDiscoveryFilters(true);
+    if (focusInsideGrid) {
+      searchInput.focus();
+    }
   }
 
   function applyDiscoveryFilters(allowStagger) {
@@ -121,6 +136,7 @@ function initCategoriesPage() {
   const categoriesGrid = document.getElementById("categories-selector-grid");
   const showAllBtn = document.getElementById("show-all-categories-btn");
   const activeHeading = document.getElementById("active-category-heading");
+  const activeSubtitle = document.getElementById("active-category-subtitle");
   const brandSelect = document.getElementById("cat-filter-brand");
   const priceSelect = document.getElementById("cat-filter-price");
   const sortSelect = document.getElementById("cat-sort-by");
@@ -133,13 +149,27 @@ function initCategoriesPage() {
   const initialParam = getQueryParam("category");
   let activeCategory = getCategoryById(initialParam) ? initialParam : "all";
 
+  function syncCategorySelectionUI() {
+    const buttons = categoriesGrid.querySelectorAll("button[data-category]");
+    for (let i = 0; i < buttons.length; i++) {
+      const btn = buttons[i];
+      const isSelected = btn.getAttribute("data-category") === activeCategory;
+      btn.classList.toggle("is-selected", isSelected);
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+    }
+  }
+
   function resetCategoryFilters() {
+    const focusInsideGrid = gridEl.contains(document.activeElement);
     activeCategory = "all";
     brandSelect.value = "all";
     priceSelect.value = "";
     sortSelect.value = "default";
     updateQueryParamsSafely({ category: "" });
     refreshView(true);
+    if (focusInsideGrid) {
+      brandSelect.focus();
+    }
   }
 
   function handleSelectCategory(categoryId) {
@@ -149,15 +179,29 @@ function initCategoriesPage() {
   }
 
   function refreshView(allowStagger) {
-    renderCategoryCards(categoriesGrid, activeCategory, handleSelectCategory);
+    if (categoriesGrid.children.length === 0) {
+      renderCategoryCards(categoriesGrid, activeCategory, handleSelectCategory);
+    } else {
+      syncCategorySelectionUI();
+    }
+
     if (activeCategory === "all") {
       activeHeading.textContent = "All Laptop Categories";
+      if (activeSubtitle) {
+        activeSubtitle.textContent = "Showing all 6 workload categories from the shared dataset.";
+      }
       showAllBtn.classList.add("btn-primary");
       showAllBtn.classList.remove("btn-secondary");
+      showAllBtn.setAttribute("aria-pressed", "true");
     } else {
+      const cat = getCategoryById(activeCategory);
       activeHeading.textContent = "Category: " + getCategoryName(activeCategory);
+      if (activeSubtitle && cat) {
+        activeSubtitle.textContent = cat.description;
+      }
       showAllBtn.classList.remove("btn-primary");
       showAllBtn.classList.add("btn-secondary");
+      showAllBtn.setAttribute("aria-pressed", "false");
     }
 
     const results = filterAndSortLaptops(LAPTOPS, {
@@ -233,9 +277,14 @@ function initComparePage() {
 
     renderComparePreview(previewA, laptopA);
     renderComparePreview(previewB, laptopB);
+    const cardA = selectA.closest(".window-card");
+    const cardB = selectB.closest(".window-card");
+    if (cardA) cardA.classList.toggle("is-populated", Boolean(laptopA));
+    if (cardB) cardB.classList.toggle("is-populated", Boolean(laptopB));
     updateQueryParamsSafely({ a: laptopA ? laptopA.id : "", b: laptopB ? laptopB.id : "" });
 
     swapBtn.disabled = !laptopA && !laptopB;
+    resetBtn.disabled = !laptopA && !laptopB && !showDiffsOnly;
 
     if (!laptopA || !laptopB) {
       summaryContainer.hidden = true;
@@ -294,8 +343,235 @@ function initComparePage() {
   syncComparison();
 }
 
+function initCursorInteractionSystem() {
+  if (typeof window.matchMedia !== "function") return;
+
+  const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let enabled = false;
+  let hasMoved = false;
+  let targetX = window.innerWidth * 0.5;
+  let targetY = window.innerHeight * 0.35;
+  let currentX = targetX;
+  let currentY = targetY;
+  let rafId = null;
+  let lastTime = 0;
+
+  let activeBtn = null;
+  let activeSurface = null;
+  let pendingBtnEvent = null;
+  let pendingSurfaceEvent = null;
+  let componentRafId = null;
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function resetElementVars(el) {
+    if (!el || !el.style) return;
+    el.style.removeProperty("--btn-pull-x");
+    el.style.removeProperty("--btn-pull-y");
+    el.style.removeProperty("--card-img-x");
+    el.style.removeProperty("--card-img-y");
+    el.style.removeProperty("--hero-shift-x");
+    el.style.removeProperty("--hero-shift-y");
+  }
+
+  function applyGlobalVars(x, y) {
+    const vw = Math.max(window.innerWidth, 1);
+    const vh = Math.max(window.innerHeight, 1);
+    const nx = clamp((x / vw - 0.5) * 2, -1, 1);
+    const ny = clamp((y / vh - 0.5) * 2, -1, 1);
+
+    document.body.style.setProperty("--pointer-x", x.toFixed(1) + "px");
+    document.body.style.setProperty("--pointer-y", y.toFixed(1) + "px");
+    document.body.style.setProperty("--grid-shift-x", (-nx * 5).toFixed(2) + "px");
+    document.body.style.setProperty("--grid-shift-y", (-ny * 5).toFixed(2) + "px");
+  }
+
+  function stopGlobalLoop() {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTime = 0;
+  }
+
+  function tickGlobal(now) {
+    if (!enabled) {
+      stopGlobalLoop();
+      return;
+    }
+    if (!lastTime) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    const alpha = 1 - Math.exp(-12 * dt);
+    currentX += (targetX - currentX) * alpha;
+    currentY += (targetY - currentY) * alpha;
+
+    const dx = targetX - currentX;
+    const dy = targetY - currentY;
+    if (Math.abs(dx) < 0.35 && Math.abs(dy) < 0.35) {
+      currentX = targetX;
+      currentY = targetY;
+      applyGlobalVars(currentX, currentY);
+      rafId = null;
+      lastTime = 0;
+      return;
+    }
+
+    applyGlobalVars(currentX, currentY);
+    rafId = window.requestAnimationFrame(tickGlobal);
+  }
+
+  function startGlobalLoop() {
+    if (rafId === null && enabled) {
+      rafId = window.requestAnimationFrame(tickGlobal);
+    }
+  }
+
+  function flushComponentUpdates() {
+    componentRafId = null;
+    if (!enabled) return;
+
+    if (pendingBtnEvent && activeBtn && activeBtn.isConnected) {
+      const rect = activeBtn.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const nx = clamp(((pendingBtnEvent.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+        const ny = clamp(((pendingBtnEvent.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+        activeBtn.style.setProperty("--btn-pull-x", (nx * 3.5).toFixed(2) + "px");
+        activeBtn.style.setProperty("--btn-pull-y", (ny * 2.5).toFixed(2) + "px");
+      }
+    }
+    pendingBtnEvent = null;
+
+    if (pendingSurfaceEvent && activeSurface && activeSurface.isConnected) {
+      const rect = activeSurface.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const nx = clamp(((pendingSurfaceEvent.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+        const ny = clamp(((pendingSurfaceEvent.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+        if (activeSurface.classList.contains("hero-frame")) {
+          activeSurface.style.setProperty("--hero-shift-x", (-nx * 5).toFixed(2) + "px");
+          activeSurface.style.setProperty("--hero-shift-y", (-ny * 3).toFixed(2) + "px");
+        } else {
+          activeSurface.style.setProperty("--card-img-x", (nx * 3.5).toFixed(2) + "px");
+          activeSurface.style.setProperty("--card-img-y", (ny * 2.5).toFixed(2) + "px");
+        }
+      }
+    }
+    pendingSurfaceEvent = null;
+  }
+
+  function onPointerMove(e) {
+    if (!enabled) return;
+    if (e.pointerType === "touch") return;
+
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!hasMoved) {
+      hasMoved = true;
+      currentX = targetX;
+      currentY = targetY;
+      applyGlobalVars(currentX, currentY);
+    }
+    document.body.classList.add("has-pointer-active");
+    startGlobalLoop();
+
+    const target = e.target && e.target.closest ? e.target : null;
+    const btn = target ? target.closest(".btn-primary:not(:disabled)") : null;
+    const surface = target ? target.closest(".product-card, .category-card, .hero-frame") : null;
+
+    if (activeBtn && activeBtn !== btn) {
+      resetElementVars(activeBtn);
+    }
+    activeBtn = btn;
+    pendingBtnEvent = btn ? { clientX: e.clientX, clientY: e.clientY } : null;
+
+    if (activeSurface && activeSurface !== surface) {
+      resetElementVars(activeSurface);
+    }
+    activeSurface = surface;
+    pendingSurfaceEvent = surface ? { clientX: e.clientX, clientY: e.clientY } : null;
+
+    if ((pendingBtnEvent || pendingSurfaceEvent) && componentRafId === null) {
+      componentRafId = window.requestAnimationFrame(flushComponentUpdates);
+    }
+  }
+
+  function onPointerOut(e) {
+    const target = e.target && e.target.closest ? e.target : null;
+    if (!target) return;
+
+    const btn = target.closest(".btn-primary");
+    if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) {
+      resetElementVars(btn);
+      if (activeBtn === btn) activeBtn = null;
+    }
+
+    const surface = target.closest(".product-card, .category-card, .hero-frame");
+    if (surface && (!e.relatedTarget || !surface.contains(e.relatedTarget))) {
+      resetElementVars(surface);
+      if (activeSurface === surface) activeSurface = null;
+    }
+  }
+
+  function settleToIdle() {
+    document.body.classList.remove("has-pointer-active");
+    if (activeBtn) resetElementVars(activeBtn);
+    if (activeSurface) resetElementVars(activeSurface);
+    activeBtn = null;
+    activeSurface = null;
+    pendingBtnEvent = null;
+    pendingSurfaceEvent = null;
+    targetX = window.innerWidth * 0.5;
+    targetY = window.innerHeight * 0.5;
+    if (enabled) startGlobalLoop();
+  }
+
+  function teardownPointerState() {
+    stopGlobalLoop();
+    if (componentRafId !== null) {
+      window.cancelAnimationFrame(componentRafId);
+      componentRafId = null;
+    }
+    hasMoved = false;
+    document.body.classList.remove("has-pointer-active");
+    document.body.style.removeProperty("--pointer-x");
+    document.body.style.removeProperty("--pointer-y");
+    document.body.style.removeProperty("--grid-shift-x");
+    document.body.style.removeProperty("--grid-shift-y");
+    if (activeBtn) resetElementVars(activeBtn);
+    if (activeSurface) resetElementVars(activeSurface);
+    activeBtn = null;
+    activeSurface = null;
+  }
+
+  function syncActivation() {
+    const shouldEnable = finePointerQuery.matches && !reducedMotionQuery.matches;
+    if (shouldEnable === enabled) return;
+    enabled = shouldEnable;
+    if (!enabled) {
+      teardownPointerState();
+    }
+  }
+
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("pointerout", onPointerOut, { passive: true });
+  document.documentElement.addEventListener("pointerleave", settleToIdle, { passive: true });
+  window.addEventListener("blur", settleToIdle, { passive: true });
+
+  if (typeof finePointerQuery.addEventListener === "function") {
+    finePointerQuery.addEventListener("change", syncActivation);
+    reducedMotionQuery.addEventListener("change", syncActivation);
+  }
+  syncActivation();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initMobileNavigation();
+  initCursorInteractionSystem();
   const page = document.body.getAttribute("data-page");
   if (page === "home") {
     initHomePage();

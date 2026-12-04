@@ -11,43 +11,49 @@ const CATEGORIES = [
     id: "gaming",
     name: "Gaming",
     description: "Dedicated graphics and high-refresh displays built for modern PC games.",
-    image: "assets/images/categories/cat-gaming.svg",
-    alt: "Neo-Brutalist technical illustration of a gaming laptop with cooling fan and RTX badge"
+    image: "assets/images/categories/cat-gaming.jpg",
+    fallbackImage: "assets/images/categories/cat-gaming.svg",
+    alt: "Close-up of a dark ASUS ROG gaming laptop keyboard with cyan backlit keys and cooling vents"
   },
   {
     id: "ultrabooks",
     name: "Ultrabooks",
     description: "Thin, lightweight clamshell laptops engineered for portability and battery efficiency.",
-    image: "assets/images/categories/cat-ultrabooks.svg",
-    alt: "Neo-Brutalist technical illustration showing an ultrabook thin side profile under 1.3 kg"
+    image: "assets/images/categories/cat-ultrabooks.jpg",
+    fallbackImage: "assets/images/categories/cat-ultrabooks.svg",
+    alt: "Side profile of a slim aluminum ultrabook resting on a minimalist wooden desk"
   },
   {
     id: "creator",
     name: "Creator & Workstation",
     description: "High-resolution displays and multi-core processors for editing, 3D, and design workflows.",
-    image: "assets/images/categories/cat-creator.svg",
-    alt: "Neo-Brutalist technical illustration of a creator workstation editing color timelines"
+    image: "assets/images/categories/cat-creator.jpg",
+    fallbackImage: "assets/images/categories/cat-creator.svg",
+    alt: "Overhead flatlay of a silver workstation laptop beside a wooden ruler, pencil, and black sketchbook"
   },
   {
     id: "business",
     name: "Business",
     description: "Durable enterprise chassis with dependable keyboards and office-ready displays.",
-    image: "assets/images/categories/cat-business.svg",
-    alt: "Neo-Brutalist technical illustration of a dark business laptop with dashboard blocks"
+    image: "assets/images/categories/cat-business.jpg",
+    fallbackImage: "assets/images/categories/cat-business.svg",
+    alt: "Laptop set up on a clean bright office desk alongside a desk lamp and external monitor"
   },
   {
     id: "everyday",
     name: "Everyday",
     description: "Balanced all-purpose laptops for web browsing, documents, and media streaming.",
-    image: "assets/images/categories/cat-everyday.svg",
-    alt: "Neo-Brutalist technical illustration of an everyday laptop displaying browser cards"
+    image: "assets/images/categories/cat-everyday.jpg",
+    fallbackImage: "assets/images/categories/cat-everyday.svg",
+    alt: "Silver laptop next to a white coffee cup on a sunlit wooden counter"
   },
   {
     id: "student",
     name: "Student",
     description: "Value-oriented portable machines suited for coursework, coding labs, and lectures.",
-    image: "assets/images/categories/cat-student.svg",
-    alt: "Neo-Brutalist technical illustration of a student notebook and compact study laptop"
+    image: "assets/images/categories/cat-student.jpg",
+    fallbackImage: "assets/images/categories/cat-student.svg",
+    alt: "Compact laptop on a bright study desk beside stacked textbooks, lamp, and spiral notebook"
   }
 ];
 
@@ -60,6 +66,7 @@ const SPEC_CONFIG = [
   {
     key: "processor",
     label: "Processor",
+    group: "Performance & Graphics",
     mode: "info",
     advantageKind: "none",
     displayField: "processor"
@@ -67,6 +74,7 @@ const SPEC_CONFIG = [
   {
     key: "gpuModel",
     label: "GPU Model",
+    group: "Performance & Graphics",
     mode: "info",
     advantageKind: "none",
     displayField: "gpuModel"
@@ -74,6 +82,7 @@ const SPEC_CONFIG = [
   {
     key: "gpuMemory",
     label: "GPU Memory",
+    group: "Performance & Graphics",
     mode: "info",
     advantageKind: "none",
     displayField: "gpuMemoryDisplay",
@@ -82,6 +91,7 @@ const SPEC_CONFIG = [
   {
     key: "ram",
     label: "RAM",
+    group: "Memory & Storage",
     mode: "higher",
     advantageKind: "hardware",
     valueField: "ramGB",
@@ -90,6 +100,7 @@ const SPEC_CONFIG = [
   {
     key: "storage",
     label: "Storage",
+    group: "Memory & Storage",
     mode: "higher",
     advantageKind: "hardware",
     valueField: "storageGB",
@@ -98,20 +109,25 @@ const SPEC_CONFIG = [
   {
     key: "displaySize",
     label: "Display Size",
+    group: "Display",
     mode: "info",
     advantageKind: "none",
-    displayField: "displaySizeDisplay"
+    displayField: "displaySizeDisplay",
+    numericDisplay: true
   },
   {
     key: "displayResolution",
     label: "Display Resolution",
+    group: "Display",
     mode: "info",
     advantageKind: "none",
-    displayField: "displayResolutionDisplay"
+    displayField: "displayResolutionDisplay",
+    numericDisplay: true
   },
   {
     key: "battery",
     label: "Battery",
+    group: "Battery & Portability",
     mode: "higher",
     advantageKind: "hardware",
     valueField: "batteryValue",
@@ -122,6 +138,7 @@ const SPEC_CONFIG = [
   {
     key: "weight",
     label: "Weight",
+    group: "Battery & Portability",
     mode: "lower",
     advantageKind: "hardware",
     valueField: "weightKg",
@@ -130,6 +147,7 @@ const SPEC_CONFIG = [
   {
     key: "price",
     label: "Price",
+    group: "Pricing",
     mode: "lower",
     advantageKind: "cost",
     valueField: "price",

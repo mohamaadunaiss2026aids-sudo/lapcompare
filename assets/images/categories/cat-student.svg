@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Student laptops category illustration">
-  <rect width="800" height="500" fill="#E8E6DF"/>
-  <g stroke="#D5D2C8" stroke-width="2">
+  <rect width="800" height="500" fill="#D5E2E8"/>
+  <g stroke="#C5D5DE" stroke-width="2">
     <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
   </g>
   <!-- Notebook & compact laptop pairing -->
-  <rect x="116" y="116" width="160" height="240" fill="#111111"/>
-  <rect x="104" y="104" width="160" height="240" fill="#FFCF33" stroke="#111111" stroke-width="6"/>
-  <path d="M132 152H236M132 188H236M132 224H212M132 260H236" stroke="#111111" stroke-width="5"/>
+  <rect x="116" y="116" width="160" height="240" fill="#171A20"/>
+  <rect x="104" y="104" width="160" height="240" fill="#F5C842" stroke="#171A20" stroke-width="6"/>
+  <path d="M132 152H236M132 188H236M132 224H212M132 260H236" stroke="#171A20" stroke-width="5"/>
   <!-- Compact student laptop -->
-  <rect x="314" y="114" width="384" height="230" fill="#111111"/>
-  <rect x="300" y="100" width="384" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
-  <rect x="320" y="120" width="344" height="190" fill="#2563EB" stroke="#111111" stroke-width="4"/>
-  <rect x="346" y="150" width="210" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
-  <rect x="346" y="196" width="286" height="22" fill="#D1FAE5" stroke="#111111" stroke-width="3"/>
-  <rect x="346" y="232" width="190" height="22" fill="#FFCF33" stroke="#111111" stroke-width="3"/>
-  <polygon points="274,336 710,336 736,396 248,396" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+  <rect x="314" y="114" width="384" height="230" fill="#171A20"/>
+  <rect x="300" y="100" width="384" height="230" fill="#FFFFFF" stroke="#171A20" stroke-width="6"/>
+  <rect x="320" y="120" width="344" height="190" fill="#2563EB" stroke="#171A20" stroke-width="4"/>
+  <rect x="346" y="150" width="210" height="28" fill="#FFFFFF" stroke="#171A20" stroke-width="3"/>
+  <rect x="346" y="196" width="286" height="22" fill="#D1FAE5" stroke="#171A20" stroke-width="3"/>
+  <rect x="346" y="232" width="190" height="22" fill="#F5C842" stroke="#171A20" stroke-width="3"/>
+  <polygon points="274,336 710,336 736,396 248,396" fill="#FFFFFF" stroke="#171A20" stroke-width="6"/>
 </svg>

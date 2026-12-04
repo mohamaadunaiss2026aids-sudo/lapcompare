@@ -55,8 +55,10 @@ function evaluateSpecRow(spec, laptopA, laptopB) {
     return {
       key: spec.key,
       label: spec.label,
+      group: spec.group || "Specifications",
       mode: spec.mode,
       advantageKind: spec.advantageKind,
+      numericDisplay: Boolean(spec.numericDisplay),
       displayA: displayA,
       displayB: displayB,
       status: "info",
@@ -75,8 +77,10 @@ function evaluateSpecRow(spec, laptopA, laptopB) {
     return {
       key: spec.key,
       label: spec.label,
+      group: spec.group || "Specifications",
       mode: spec.mode,
       advantageKind: spec.advantageKind,
+      numericDisplay: Boolean(spec.numericDisplay),
       displayA: displayA,
       displayB: displayB,
       status: "unavailable",
@@ -93,13 +97,15 @@ function evaluateSpecRow(spec, laptopA, laptopB) {
       return {
         key: spec.key,
         label: spec.label,
+        group: spec.group || "Specifications",
         mode: spec.mode,
         advantageKind: spec.advantageKind,
+        numericDisplay: Boolean(spec.numericDisplay),
         displayA: displayA,
         displayB: displayB,
         status: "non-comparable",
         winner: null,
-        note: "Not directly comparable (" + unitA + " vs " + unitB + ")",
+        note: "Not directly comparable (" + (unitA || "unknown") + " vs " + (unitB || "unknown") + ")",
         isDifferent: true
       };
     }
@@ -109,8 +115,10 @@ function evaluateSpecRow(spec, laptopA, laptopB) {
     return {
       key: spec.key,
       label: spec.label,
+      group: spec.group || "Specifications",
       mode: spec.mode,
       advantageKind: spec.advantageKind,
+      numericDisplay: Boolean(spec.numericDisplay),
       displayA: displayA,
       displayB: displayB,
       status: "tie",
@@ -132,8 +140,10 @@ function evaluateSpecRow(spec, laptopA, laptopB) {
   return {
     key: spec.key,
     label: spec.label,
+    group: spec.group || "Specifications",
     mode: spec.mode,
     advantageKind: spec.advantageKind,
+    numericDisplay: Boolean(spec.numericDisplay),
     displayA: displayA,
     displayB: displayB,
     status: status,

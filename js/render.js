@@ -85,16 +85,18 @@ function createEl(tag, className, textContent) {
   return el;
 }
 
-function createMediaFrame(imageSrc, imageAlt) {
-  const isSvg = imageSrc && imageSrc.toLowerCase().slice(-4) === ".svg";
+function createMediaFrame(imageSrc, imageAlt, fallbackSrc) {
+  const fallback = fallbackSrc || PLACEHOLDER_LAPTOP_IMAGE;
+  const resolvedSrc = imageSrc || fallback;
+  const isSvg = Boolean(resolvedSrc && resolvedSrc.toLowerCase().slice(-4) === ".svg");
   const frame = createEl("div", isSvg ? "media-frame is-svg" : "media-frame");
   const img = document.createElement("img");
-  img.src = imageSrc || PLACEHOLDER_LAPTOP_IMAGE;
+  img.src = resolvedSrc;
   img.alt = imageAlt || "Laptop hardware preview";
   img.addEventListener("error", function handleImgError() {
-    if (img.getAttribute("src") !== PLACEHOLDER_LAPTOP_IMAGE) {
-      img.src = PLACEHOLDER_LAPTOP_IMAGE;
-      frame.classList.add("is-svg");
+    if (img.getAttribute("src") !== fallback) {
+      img.src = fallback;
+      frame.classList.toggle("is-svg", fallback.toLowerCase().slice(-4) === ".svg");
     }
   });
   frame.appendChild(img);
@@ -197,6 +199,7 @@ function renderCategoryCards(container, activeCategoryId, onSelectCategory) {
     const card = isInteractiveButton
       ? createEl("button", activeCategoryId === cat.id ? "category-card is-selected" : "category-card")
       : createEl("a", "category-card");
+    card.setAttribute("data-category", cat.id);
 
     if (isInteractiveButton) {
       card.type = "button";
@@ -214,7 +217,7 @@ function renderCategoryCards(container, activeCategoryId, onSelectCategory) {
     card.appendChild(head);
 
     const body = createEl("div", "category-card-body");
-    body.appendChild(createMediaFrame(cat.image, cat.alt));
+    body.appendChild(createMediaFrame(cat.image, cat.alt, cat.fallbackImage));
     body.appendChild(createEl("p", "category-desc", cat.description));
     card.appendChild(body);
 
@@ -348,10 +351,25 @@ function renderLaptopDetailsPage(container, laptop, relatedLaptops) {
   ctaRow.appendChild(backLink);
   infoCol.appendChild(ctaRow);
 
+  const quickSpecs = createEl("dl", "details-quick-specs");
+  const quickItems = [
+    ["RAM", laptop.ramDisplay, true],
+    ["Storage", laptop.storageDisplay, true],
+    ["Display", laptop.displaySizeDisplay, true],
+    ["Weight", laptop.weightDisplay, true]
+  ];
+  for (let i = 0; i < quickItems.length; i++) {
+    const item = createEl("div", "quick-spec-item");
+    item.appendChild(createEl("dt", "quick-spec-label", quickItems[i][0]));
+    item.appendChild(createEl("dd", quickItems[i][2] ? "quick-spec-val mono" : "quick-spec-val", formatDisplayText(quickItems[i][1])));
+    quickSpecs.appendChild(item);
+  }
+  infoCol.appendChild(quickSpecs);
+
   hero.appendChild(infoCol);
   container.appendChild(hero);
 
-  // Full Specifications Table
+  // Full Specifications Table (grouped)
   const specsSection = createEl("section", "");
   specsSection.appendChild(createEl("h2", "section-title", "Complete Specifications"));
   const specsCard = createEl("div", "specs-table-card");
@@ -359,15 +377,27 @@ function renderLaptopDetailsPage(container, laptop, relatedLaptops) {
   const table = createEl("table", "specs-table");
   const tbody = document.createElement("tbody");
 
+  let lastDetailsGroup = null;
   for (let i = 0; i < SPEC_CONFIG.length; i++) {
     const spec = SPEC_CONFIG[i];
+    const groupName = spec.group || "Specifications";
+    if (groupName !== lastDetailsGroup) {
+      lastDetailsGroup = groupName;
+      const groupTr = createEl("tr", "spec-group-row");
+      const groupTh = createEl("th", "", groupName);
+      groupTh.colSpan = 2;
+      groupTh.scope = "colgroup";
+      groupTr.appendChild(groupTh);
+      tbody.appendChild(groupTr);
+    }
+
     const tr = document.createElement("tr");
     const th = createEl("th", "", spec.label);
     th.scope = "row";
     if (spec.note) {
       th.appendChild(createEl("span", "spec-row-note", spec.note));
     }
-    const td = createEl("td", spec.valueField ? "mono" : "", formatDisplayText(laptop[spec.displayField]));
+    const td = createEl("td", (spec.valueField || spec.numericDisplay) ? "mono" : "", formatDisplayText(laptop[spec.displayField]));
     tr.appendChild(th);
     tr.appendChild(td);
     tbody.appendChild(tr);
@@ -418,7 +448,7 @@ function renderComparePreview(container, laptop) {
   const meta = createEl("div", "preview-meta");
   const titleWrap = createEl("div", "");
   titleWrap.appendChild(createEl("span", "brand-tag", laptop.brand + " · " + getCategoryName(laptop.category)));
-  titleWrap.appendChild(createEl("h3", "product-title", laptop.model));
+  titleWrap.appendChild(createEl("h2", "product-title", laptop.model));
   meta.appendChild(titleWrap);
   meta.appendChild(createEl("span", "product-price", formatDisplayText(laptop.priceDisplay)));
   container.appendChild(meta);
@@ -547,13 +577,17 @@ function renderComparisonTable(container, laptopA, laptopB, comparisonResult, sh
     return;
   }
 
+  const cardWrap = createEl("div", "compare-table-card");
+  const titleText = "Comparison: " + laptopA.model + " vs " + laptopB.model;
+  cardWrap.appendChild(createEl("div", "compare-table-bar", titleText));
+
   const scrollWrap = createEl("div", "table-scroll");
   scrollWrap.setAttribute("role", "region");
   scrollWrap.setAttribute("aria-label", "Side-by-side laptop specification comparison");
   scrollWrap.tabIndex = 0;
 
   const table = createEl("table", "compare-table");
-  table.appendChild(createEl("caption", "", "Comparison: " + laptopA.model + " vs " + laptopB.model));
+  table.appendChild(createEl("caption", "sr-only", titleText));
 
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
@@ -570,21 +604,36 @@ function renderComparisonTable(container, laptopA, laptopB, comparisonResult, sh
   table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
+  let lastGroup = null;
   for (let i = 0; i < visibleRows.length; i++) {
     const row = visibleRows[i];
-    const tr = document.createElement("tr");
+    const groupName = row.group || "Specifications";
+    if (groupName !== lastGroup) {
+      lastGroup = groupName;
+      const groupTr = createEl("tr", "spec-group-row");
+      const groupTh = createEl("th", "");
+      groupTh.colSpan = 3;
+      groupTh.scope = "colgroup";
+      groupTh.appendChild(createEl("span", "spec-group-label", groupName));
+      groupTr.appendChild(groupTh);
+      tbody.appendChild(groupTr);
+    }
+
+    const tr = createEl("tr", row.isDifferent ? "is-diff" : "is-same");
 
     const rowHead = createEl("th", "", row.label);
     rowHead.scope = "row";
     if (row.note) {
-      rowHead.appendChild(createEl("span", "spec-row-note", row.note));
+      const noteText = row.status === "info" && row.isDifferent ? row.note + " · Differs" : row.note;
+      rowHead.appendChild(createEl("span", "spec-row-note", noteText));
     } else if (row.status === "info") {
-      rowHead.appendChild(createEl("span", "spec-row-note", "Informational"));
+      rowHead.appendChild(createEl("span", "spec-row-note", row.isDifferent ? "Informational · Differs" : "Informational · Identical"));
     }
     tr.appendChild(rowHead);
 
-    const tdA = createEl("td", row.mode !== "info" ? "mono" : "");
-    const tdB = createEl("td", row.mode !== "info" ? "mono" : "");
+    const useMono = row.mode !== "info" || row.numericDisplay;
+    const tdA = createEl("td", useMono ? "mono" : "");
+    const tdB = createEl("td", useMono ? "mono" : "");
 
     const wrapA = createEl("div", "cell-content");
     wrapA.appendChild(createEl("span", "", row.displayA));
@@ -619,5 +668,6 @@ function renderComparisonTable(container, laptopA, laptopB, comparisonResult, sh
 
   table.appendChild(tbody);
   scrollWrap.appendChild(table);
-  container.appendChild(scrollWrap);
+  cardWrap.appendChild(scrollWrap);
+  container.appendChild(cardWrap);
 }
