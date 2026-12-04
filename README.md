@@ -109,7 +109,12 @@ lapcompare/
 
 ### Laptop Models Retaining SVG Placeholder (`laptop-placeholder.svg`)
 
-Per the exact-model photography policy, Wikimedia Commons and Openverse were audited for all six models lacking verified photographs. None had an exact-model, openly licensed, redistributable photograph (candidates either belonged to different generations/submodels, lacked verifiable model identifiers, were brand wordmarks/videos, or carried non-commercial `CC BY-NC-SA` licences), so all six intentionally retain `assets/images/laptop-placeholder.svg`:
+Per the exact-model photography and licensing policy, official manufacturer sources (Lenovo StoryHub / `lenovo.com`, ASUS Pressroom / `asus.com`, `msi.com`, and HP Press Center / `hp.com`) as well as Wikimedia Commons, Openverse, Flickr Creative Commons, and Wikipedia were audited for all six remaining models:
+
+- **Manufacturer Terms Restriction**: Lenovo, ASUS, MSI, and HP websites and newsrooms restrict press/marketing photography to newsroom editorial reporting or personal on-site viewing and prohibit copying, republishing, or redistributing product images on third-party web applications without explicit written consent.
+- **Open-Repository Visual Audit**: Wikimedia Commons and Openverse hold only brand wordmarks, non-matching generations/form factors (such as `HP EliteBook 840 G8` with PointStick, `HP Pavilion 15 cs3095nr` Intel 10th-Gen, `ASUS ZenBook` UM425 AMD / `Zenbook S 14`, `MSI Prestige P100` desktop tower, and 10th-Gen non-Slim `IdeaPad 3`), or `.webm` teardown videos of different SKUs (`LOQ 15IPH11`, `IdeaPad Slim 3 16" Gen 9`).
+
+Because no photograph could be obtained for these exact configurations under acceptable redistribution terms without misrepresenting a model or licence, all six intentionally retain `assets/images/laptop-placeholder.svg`:
 
 - **Lenovo LOQ 15 (RTX 4050)** (`lenovo-loq-15-rtx4050`)
 - **ASUS Zenbook 14 OLED (UX3405)** (`asus-zenbook-14-oled`)
