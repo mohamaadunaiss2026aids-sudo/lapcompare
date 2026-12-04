@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Laptop hardware schematic placeholder">
+  <rect width="800" height="500" fill="#F4F3EE"/>
+  <g stroke="#E0DDD3" stroke-width="2">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <rect x="24" y="24" width="752" height="452" fill="none" stroke="#111111" stroke-width="4"/>
+  <!-- Hard shadow behind laptop screen -->
+  <rect x="202" y="102" width="416" height="248" fill="#111111"/>
+  <!-- Laptop lid -->
+  <rect x="190" y="90" width="416" height="248" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+  <!-- Screen display area -->
+  <rect x="210" y="110" width="376" height="206" fill="#E8E6DF" stroke="#111111" stroke-width="4"/>
+  <!-- Screen Neo-Brutalist bars -->
+  <rect x="238" y="142" width="144" height="24" fill="#FFCF33" stroke="#111111" stroke-width="3"/>
+  <rect x="238" y="184" width="318" height="16" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <rect x="238" y="214" width="240" height="16" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <rect x="238" y="248" width="110" height="36" fill="#2563EB" stroke="#111111" stroke-width="3"/>
+  <!-- Camera dot -->
+  <circle cx="398" cy="100" r="4" fill="#111111"/>
+  <!-- Laptop base deck -->
+  <polygon points="148,344 648,344 686,408 110,408" fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="miter"/>
+  <!-- Trackpad -->
+  <polygon points="344,370 452,370 460,394 336,394" fill="#E8E6DF" stroke="#111111" stroke-width="4"/>
+  <!-- Tag -->
+  <rect x="46" y="42" width="212" height="34" fill="#111111"/>
+  <text x="60" y="65" fill="#FFCF33" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1">SPEC ARCHIVE // SVG</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Ultrabooks category illustration">
+  <rect width="800" height="500" fill="#E8E6DF"/>
+  <g stroke="#D5D2C8" stroke-width="2">
+    <path d="M0 125H800M0 250H800M0 375H800M200 0V500M400 0V500M600 0V500"/>
+  </g>
+  <!-- Ultra-slim profile callout -->
+  <rect x="116" y="138" width="584" height="194" fill="#111111"/>
+  <rect x="102" y="124" width="584" height="194" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+  <!-- Slim open angle silhouette -->
+  <polygon points="168,266 286,160 310,160 198,266" fill="#2563EB" stroke="#111111" stroke-width="5"/>
+  <rect x="168" y="266" width="440" height="16" fill="#FFCF33" stroke="#111111" stroke-width="5"/>
+  <!-- Weight metric callout -->
+  <rect x="356" y="162" width="280" height="68" fill="#F4F3EE" stroke="#111111" stroke-width="4"/>
+  <text x="378" y="205" fill="#111111" font-family="monospace" font-size="26" font-weight="700">&lt; 1.3 KG // SLIM</text>
+  <rect x="102" y="356" width="232" height="44" fill="#FFCF33" stroke="#111111" stroke-width="4"/>
+  <text x="122" y="385" fill="#111111" font-family="sans-serif" font-size="20" font-weight="800">ULTRABOOKS</text>
+</svg>
