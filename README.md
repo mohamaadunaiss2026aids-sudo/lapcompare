@@ -6,6 +6,26 @@ LapCompare is a 100% offline-capable web application built strictly with **HTML5
 
 ---
 
+## Team Members
+
+| Name | Register Number |
+| --- | --- |
+| Mohammad Unais S | 722826243123 |
+| Jeeva B | 26AD086 |
+| Kavin Adithya E.P | 26AD099 |
+| Mohan K | 26AD126 |
+
+---
+
+## Technology Stack
+
+- **HTML5:** Semantic four-page architecture (`index.html`, `categories.html`, `details.html`, `compare.html`) with ARIA live regions and keyboard-accessible controls.
+- **CSS3:** Custom property design tokens, responsive CSS Grid/Flexbox layouts (`390px`, `768px`, `1200px+`), Neo-Brutalist hard shadows and borders, subtle blueprint grid background, and `prefers-reduced-motion` / touch-first guards.
+- **Vanilla JavaScript:** Classic `<script defer>` module chain (`js/data.js` → `js/compare.js` → `js/render.js` → `js/app.js`) with URL query routing (`?id=`, `?category=`, `?a=&b=`), safe DOM rendering, and `requestAnimationFrame` cursor-reactive LERP.
+- **Offline Local Assets:** Self-hosted `.woff2` fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`), local hardware and category photography, and SVG schematic fallbacks for `file://` execution with zero external dependencies.
+
+---
+
 ## Four-Page Structure
 
 1. **`index.html` — Home + Explore**: Editorial split hero, live multi-criteria Laptop Discovery (search, brand, max price, hardware spec, sort), Featured Laptops, 6 Explore Categories, and 4 Popular Comparisons.
