@@ -10,9 +10,9 @@ LapCompare is a 100% offline-capable web application built strictly with **HTML5
 
 **Team Name:** Code Syndicate
 
-| Name | Register Number |
+| Name | Roll Number |
 | --- | --- |
-| Mohammad Unais S | 722826243123 |
+| Mohammad Unais S | 26AD123 |
 | Jeeva B | 26AD086 |
 | Kavin Adithya E.P | 26AD099 |
 | Mohan K | 26AD126 |
